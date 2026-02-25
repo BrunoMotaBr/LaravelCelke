@@ -3,7 +3,14 @@
         <div class="content">
             <div class="content-title">
                 <h1 class="page-title"> Listar Usuário</h1>
-                <a href="{{ route('user.create') }}" class="btn-sucess">Cadastrar</a>
+                <div>
+                    <a href="{{ route('user.create') }}" class="btn-sucess">Cadastrar</a>
+                    <a href="{{
+                        url('gerar-pdf-usuarios') .
+                        (request()->getQueryString() ? '?' .
+                        request()->getQueryString() : '')}}"
+                        class="bnt-warning">Gerar PDF</a>
+                </div>
             </div>
             <x-alert/>
             <form class="pb-3 grid xl:grid-cols-5 md:grid-cols-2 gap-2 items-end">

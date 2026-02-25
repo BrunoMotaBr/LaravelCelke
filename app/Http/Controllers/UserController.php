@@ -158,4 +158,64 @@ class UserController extends Controller
         }
 
     }
+
+    public function generatePDFUsers(Request $request)
+    {
+        try
+        {
+            $users = User::when(
+                $request->filled('name'),
+                fn($query) =>
+                $query->whereLike('name', '%' . $request->name . '%')
+            )
+            ->when(
+                $request->filled('email'),
+                fn($query)=>
+                $query->whereLike('email', '%' . $request->email .'%')
+            )
+            ->when(
+                $request->filled('start_date_registration'),
+                fn($query)=>
+                $query->where('created_at', '>=',
+                Carbon::parse($request->start_date_registration))
+            )
+            ->when(
+                $request->filled('end_date_registration'),
+                fn($query)=>
+                $query->where('created_at', '<=',
+                Carbon::parse($request->end_date_registration))
+            )
+            ->orderByDesc('name')
+            ->get();
+
+            if($users->count('id') > 2){
+                return redirect()->route('user.index',
+                [
+                    'users' => $users,
+                    'name' => $request->name,
+                    'email' => $request->email,
+                    'start_date_registration' => $request->start_date_registration,
+                    'end_date_registration' => $request->end_date_registration,
+                ])->with('error',
+                    'PDF não gerado erro interno limite ultrapassado!');
+            }
+
+            $pdf = Pdf::loadView('user.gerar-pdf-users', ['users'=>$users])
+            ->setPaper('a4', 'portrait');
+
+            return $pdf->download("lista_de_usuarios.pdf");
+        }
+        catch(Exception $e)
+        {
+            return redirect()->route('user.index',
+                [
+                    'users' => $users,
+                    'name' => $request->name,
+                    'email' => $request->email,
+                    'start_date_registration' => $request->start_date_registration,
+                    'end_date_registration' => $request->end_date_registration,
+                ])->with('error',
+                'PDF não gerado erro interno!');
+        }
+    }
 }

@@ -23,3 +23,4 @@ Route::delete('/del-usuario/{user}', [UserController::class, 'del'])->name('user
 
 
 Route::get('/gerar-pdf-usuario/{user}', [UserController::class, 'generatePDF'])->name('user.generate-pdf');
+Route::get('/gerar-pdf-usuarios', [UserController::class, 'generatePDFUsers'])->name('user.generate-pdf-users');
