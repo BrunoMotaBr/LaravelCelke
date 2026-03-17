@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ImportCSVUserController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,3 +25,6 @@ Route::delete('/del-usuario/{user}', [UserController::class, 'del'])->name('user
 
 Route::get('/gerar-pdf-usuario/{user}', [UserController::class, 'generatePDF'])->name('user.generate-pdf');
 Route::get('/gerar-pdf-usuarios', [UserController::class, 'generatePDFUsers'])->name('user.generate-pdf-users');
+Route::get('/gerar-csv-usuarios', [UserController::class, 'generateCSVUsers'])->name('user.generate-csv-users');
+
+Route::post('/importar-csv-usuarios', [ImportCSVUserController::class, 'importCSVUsers'])->name('user.import-csv-users');

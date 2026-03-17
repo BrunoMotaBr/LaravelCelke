@@ -3,7 +3,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             Swal.fire({
                 title: "Pronto",
-                text: "{{session('sucess')}}",
+                html: "{!! session('sucess') !!}",
                 icon: "success"
             });
         });
@@ -17,7 +17,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             Swal.fire({
                 title: "Erro!",
-                text: "{{session('error')}}",
+                html: "{!! session('error') !!}",
                 icon: "error"
             });
         });
