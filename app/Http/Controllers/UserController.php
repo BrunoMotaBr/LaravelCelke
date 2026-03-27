@@ -250,7 +250,7 @@ class UserController extends Controller
             ->get();
 
             if($users->count('id') > 2){
-                throw new Exception();
+                throw new Exception() . "E";
             }
             $csvFileName = tempnam(sys_get_temp_dir(), 'csv_' . Str::ulid());
 
