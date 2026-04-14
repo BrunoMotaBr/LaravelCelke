@@ -1,4 +1,17 @@
 import './bootstrap';
+import $ from "jquery";
+
+import "summernote/dist/summernote-lite";
+import "summernote/dist/summernote-lite.css";
+
+window.$ = window.jQuery = $;
+
+$(function() {
+  $('#summernote').summernote({
+
+  });
+});
+
 
 window.confirmDel = function (id) {
     return Swal.fire({

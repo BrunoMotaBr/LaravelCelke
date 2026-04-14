@@ -44,6 +44,20 @@
                         value="{{old('password')}}">
                 </div>
 
+                <!--
+                    Se quiser add um editor de texto
+                    <div class="mb-4">
+                    <label class="form-label" for="description">Nome: </label>
+                    <textarea
+                        class="form-input"
+                        name="description"
+                        id="summernote"
+                        >
+                        {{old('description')}}
+                    </textarea>
+                </div>
+                !-->
+
                 <button type="submit" class="btn-sucess">Cadastrar</button>
             </form>
         </div>
